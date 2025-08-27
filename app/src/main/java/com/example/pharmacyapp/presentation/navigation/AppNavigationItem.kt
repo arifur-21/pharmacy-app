@@ -38,9 +38,9 @@ fun AppNavigationItem(
         composable(route = Screens.PharmacyScreen.route) {
             PharmacyScreen(navHostController)
         }
-        /*composable(route = Screens.PharmacyInfoScreen.route) {
+        composable(route = Screens.PharmacyInfoScreen.route) {
             PharmacyInfoScreen(navHostController)
-        }*/
+        }
     }
 
 }

@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.example.pharmacyapp.presentation.components.CustomButton
 import com.example.pharmacyapp.presentation.components.CustomTextField
@@ -23,7 +24,7 @@ import com.example.pharmacyapp.presentation.screens.pharmacy_screen.pharmacy_inf
 @Composable
 fun PharmacyInfoScreen(
     navController: NavController,
-    viewModel: PharmacyInfoViewModel
+    viewModel: PharmacyInfoViewModel = hiltViewModel()
 ) {
 
     val state = viewModel.state.value

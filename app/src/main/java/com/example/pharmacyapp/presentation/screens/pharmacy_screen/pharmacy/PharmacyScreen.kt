@@ -70,8 +70,9 @@ fun PharmacyScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
         if (resultStatus.isSuccessful){
-            Text("Successful: ",style = TextStyle(color = Color.Green))
             navController.navigate(Screens.PharmacyInfoScreen.route)
+            Text("Successful: ",style = TextStyle(color = Color.Green))
+
         }
         Spacer(modifier = Modifier.height(16.dp))
         resultStatus.error?.let {
