@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "459807462057",
+    "project_id": "pharmacy-app-716fe",
+    "storage_bucket": "pharmacy-app-716fe.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:459807462057:android:e38d17339791d5aae08fb8",
+        "android_client_info": {
+          "package_name": "com.example.pharmacyapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC9wJ9IghcTAcFbvnUTU1SEDCwo_0wtGQg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
