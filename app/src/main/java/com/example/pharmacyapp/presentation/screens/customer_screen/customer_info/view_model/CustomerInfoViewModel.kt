@@ -55,7 +55,10 @@ class CustomerInfoViewModel @Inject constructor(
             when(result){
                 is Resource.Loading -> { _resultStatus.value = _resultStatus.value.copy(isLoading = true)}
                 is Resource.Error -> { _resultStatus.value = _resultStatus.value.copy(isLoading = true, error = result.message)}
-                is Resource.Success -> { _resultStatus.value = _resultStatus.value.copy(isLoading = false, isSuccessful = true)}
+                is Resource.Success -> {
+                    _resultStatus.value = _resultStatus.value.copy(isLoading = false, isSuccessful = true)
+
+                }
             }
 
         }.launchIn(this)

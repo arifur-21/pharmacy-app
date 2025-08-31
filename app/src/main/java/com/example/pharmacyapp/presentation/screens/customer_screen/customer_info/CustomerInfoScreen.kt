@@ -20,6 +20,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.example.pharmacyapp.presentation.components.CustomButton
 import com.example.pharmacyapp.presentation.components.CustomTextField
+import com.example.pharmacyapp.presentation.navigation.Screens
 import com.example.pharmacyapp.presentation.screens.customer_screen.customer_info.event.CustomerInfoEvent
 import com.example.pharmacyapp.presentation.screens.customer_screen.customer_info.view_model.CustomerInfoViewModel
 import org.w3c.dom.Text
@@ -83,7 +84,10 @@ fun CustomerInfoScreen(
 
         CustomButton(
             text = "Continue",
-            onClick = {viewModel.onEvent(CustomerInfoEvent.CustomerInfoBtn)},
+            onClick = {
+                viewModel.onEvent(CustomerInfoEvent.CustomerInfoBtn)
+
+                      },
             isLoading = resultStatus.isLoading,
             fontSize = 18.sp,
             backgroundColor = Color.Green
@@ -91,6 +95,7 @@ fun CustomerInfoScreen(
 
         if (resultStatus.isSuccessful){
             Text("Successful: ",style = TextStyle(color = Color.Green))
+            navController.navigate(Screens.AddMedicineScreen.route)
         }
         resultStatus.error?.let {
 

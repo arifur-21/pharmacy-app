@@ -9,6 +9,7 @@ import com.example.pharmacyapp.core.Resource
 import com.example.pharmacyapp.domain.models.pharmacy.PharmacyModel
 import com.example.pharmacyapp.domain.use_cases.auth_use_cae.LoginUseCase
 import com.example.pharmacyapp.domain.use_cases.pharmacy.AddPharmacyUseCase
+import com.example.pharmacyapp.domain.use_cases.pharmacy.GetPharmacyListUseCase
 import com.example.pharmacyapp.presentation.screens.pharmacy_screen.pharmacy.event.PharmacyEvent
 import com.example.pharmacyapp.presentation.screens.pharmacy_screen.pharmacy.state.PharmacyState
 import com.example.pharmacyapp.presentation.screens.state.ResultStatus
@@ -20,8 +21,12 @@ import javax.inject.Inject
 
 @HiltViewModel
 class PharmacyViewModel @Inject constructor(
-    private val pharmacyUseCase: AddPharmacyUseCase
+    private val pharmacyUseCase: AddPharmacyUseCase,
+    private val getPharmacyListUseCase: GetPharmacyListUseCase
 ) : ViewModel() {
+
+    private val _status = mutableStateOf(ResultStatus())
+    var status: State<ResultStatus> = _status
 
     private val _resultStatus = mutableStateOf(ResultStatus())
     var resultStatus: State<ResultStatus> = _resultStatus
@@ -29,6 +34,27 @@ class PharmacyViewModel @Inject constructor(
     private val _state = mutableStateOf(PharmacyState())
     var state: State<PharmacyState> = _state
 
+    init {
+        getPharmacies()
+    }
+
+    private fun getPharmacies() {
+        viewModelScope.launch {
+            getPharmacyListUseCase().collect { result ->
+                when(result) {
+                    is Resource.Loading -> {
+                        _status.value = ResultStatus(isLoading = true)
+                    }
+                    is Resource.Success -> {
+                        _status.value = ResultStatus(data = result.data)
+                    }
+                    is Resource.Error -> {
+                        _status.value = ResultStatus(error = result.message)
+                    }
+                }
+            }
+        }
+    }
     fun onEvent(event: PharmacyEvent){
 
         when(event){
@@ -41,7 +67,6 @@ class PharmacyViewModel @Inject constructor(
     }
 
     private fun pharmacy() = viewModelScope.launch {
-
 
         val pharmacy = PharmacyModel(
             pharmacyName = state.value.pharmacyName,

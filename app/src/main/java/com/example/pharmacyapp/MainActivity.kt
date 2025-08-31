@@ -10,11 +10,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.rememberNavController
 import com.example.pharmacyapp.presentation.navigation.AppNavigationItem
-import com.example.pharmacyapp.presentation.screens.home.HomeScreen
-import com.example.pharmacyapp.presentation.screens.login.view_model.SignUpViewModel
+import com.example.pharmacyapp.presentation.screens.customer_screen.customer_info.AddMedicineScreen
+import com.example.pharmacyapp.presentation.screens.medicine_screen.GetMedicineScreen
+import com.example.pharmacyapp.presentation.screens.pharmacy_screen.pharmacy.GetPharmacyListScreen
 import com.example.pharmacyapp.ui.theme.PharmacyAppTheme
 import dagger.hilt.android.AndroidEntryPoint
 

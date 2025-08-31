@@ -17,6 +17,8 @@ import com.example.pharmacyapp.domain.use_cases.auth_use_cae.SignUpUseCase
 import com.example.pharmacyapp.domain.use_cases.customer_use_case.CustomerInfoUseCase
 import com.example.pharmacyapp.domain.use_cases.pharmacy.AddPharmacyInfoUseCase
 import com.example.pharmacyapp.domain.use_cases.pharmacy.AddPharmacyUseCase
+import com.example.pharmacyapp.domain.use_cases.pharmacy.GetMedicineListUseCase
+import com.example.pharmacyapp.domain.use_cases.pharmacy.GetPharmacyListUseCase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import dagger.Module
@@ -84,4 +86,9 @@ object AppModule {
 
     @Provides @Singleton
     fun provideAddPharmacyInfoUseCase(repository: PharmacyRepository) = AddPharmacyInfoUseCase(repository)
+
+    @Provides
+    @Singleton
+    fun provideGetPharmacyUseCase(repository: PharmacyRepository) = GetPharmacyListUseCase(repository)
+    fun provideGetMedicineUseCase(repository: PharmacyRepository) = GetMedicineListUseCase(repository)
 }

@@ -18,6 +18,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.example.pharmacyapp.presentation.components.CustomButton
 import com.example.pharmacyapp.presentation.components.CustomTextField
+import com.example.pharmacyapp.presentation.navigation.Screens
 import com.example.pharmacyapp.presentation.screens.pharmacy_screen.pharmacy_info.event.PharmacyInfoEvent
 import com.example.pharmacyapp.presentation.screens.pharmacy_screen.pharmacy_info.view_model.PharmacyInfoViewModel
 
@@ -84,7 +85,8 @@ fun PharmacyInfoScreen(
         )
         Spacer(modifier = Modifier.height(16.dp))
         if (resultStatus.isSuccessful){
-            Text(" Pharmacy Info add Successful: ",style = TextStyle(color = Color.Green))
+            navController.navigate(Screens.GetPharmacyListScreen.route)
+         //   Text(" Pharmacy Info add Successful: ",style = TextStyle(color = Color.Green))
         }
         Spacer(modifier = Modifier.height(16.dp))
         resultStatus.error?.let {
